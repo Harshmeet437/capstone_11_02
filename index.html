@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Pollution Awareness Survey</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2ee;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: #ffffff;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    h1.main-title {
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 15px;
+      color: #3f5f3a;
+    }
+    h2 { font-size: 17px; margin-bottom: 10px; }
+    .section { font-size: 14px; color: #5f8d4e; margin-bottom: 5px; font-weight: bold; }
+    .progress { height: 6px; background: #e5e7eb; border-radius: 5px; margin-bottom: 20px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 0%; background: #5f8d4e; transition: width 0.3s; }
+    .warning { color: #b45309; font-size: 14px; margin-bottom: 10px; }
+    .option {
+      display: block; padding: 12px; margin-bottom: 10px;
+      border: 1px solid #c7d2c7; border-radius: 8px; cursor: pointer;
+    }
+    button {
+      width: 100%; padding: 12px; background: #5f8d4e; color: white;
+      border: none; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 10px;
+    }
+    .back-btn { background: #8b8f7a; }
+    .hidden { display: none; }
+    @keyframes shake { 0%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-5px)}100%{transform:translateX(0)} }
+    .shake { animation: shake 0.4s; }
+    .thank-you { text-align: center; padding-top: 80px; }
+  </style>
+</head>
+<body>
+<div class="container">
+<h1 class="main-title">Air Pollution Awareness Survey – Questions for Students</h1>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+<form id="surveyForm" action="https://formspree.io/f/xykkepnr" method="POST" target="hidden_iframe">
+
+<!-- COVER -->
+<div class="page">
+  <h2>Welcome 🌱</h2>
+  <p>This survey studies awareness about air pollution, its causes, effects, and prevention.</p>
+  <button type="button" class="next-btn">Start Survey</button>
+</div>
+
+<!-- A: BASIC DETAILS -->
+<div class="page hidden">
+<p class="warning hidden">Please answer all required fields.</p>
+<div class="section">Section A: Basic Details</div>
+<h2>1. Basic Details:</h2>
+<label>Age:</label><br><input type="number" name="Age"><br><br>
+<label>Class / Grade:</label><br><input type="text" name="Class"><br><br>
+<label>Gender:</label>
+<label class="option"><input type="radio" name="Gender" value="Male"> Male</label>
+<label class="option"><input type="radio" name="Gender" value="Female"> Female</label>
+<label class="option"><input type="radio" name="Gender" value="Other"> Other</label>
+<button type="button" class="next-btn">Next</button>
+</div>
+
+<!-- B: AWARENESS -->
+<div class="page hidden"><p class="warning hidden">Select one option.</p><div class="section">Section B: Awareness</div><h2>2. Have you heard about air pollution:</h2>
+<label class="option"><input type="radio" name="Heard" value="Yes"> Yes</label>
+<label class="option"><input type="radio" name="Heard" value="No"> No</label>
+<button type="button" class="back-btn">Back</button><button type="button" class="next-btn">Next</button></div>
+
+<div class="page hidden"><p class="warning hidden">Select one option.</p><div class="section">Section B: Awareness</div><h2>3. How would you rate your knowledge:</h2>
+<label class="option"><input type="radio" name="Knowledge" value="Very good"> Very good</label>
+<label class="option"><input type="radio" name="Knowledge" value="Good"> Good</label>
+<label class="option"><input type="radio" name="Knowledge" value="Average"> Average</label>
+<label class="option"><input type="radio" name="Knowledge" value="Poor"> Poor</label>
+<label class="option"><input type="radio" name="Knowledge" value="None"> I don’t know anything</label>
+<button type="button" class="back-btn">Back</button><button type="button" class="next-btn">Next</button></div>
+
+<div class="page hidden"><p class="warning hidden">Select one option.</p><div class="section">Section B: Awareness</div><h2>4. Is air pollution a serious problem:</h2>
+<label class="option"><input type="radio" name="Serious" value="Yes"> Yes</label>
+<label class="option"><input type="radio" name="Serious" value="No"> No</label>
+<label class="option"><input type="radio" name="Serious" value="Not sure"> Not sure</label>
+<button type="button" class="back-btn">Back</button><button type="button" class="next-btn">Next</button></div>
+
+<div class="page hidden"><p class="warning hidden">Select one option.</p><div class="section">Section B: Awareness</div><h2>5. Is air pollution increasing every year:</h2>
+<label class="option"><input type="radio" name="Increasing" value="Yes"> Yes</label>
+<label class="option"><input type="radio" name="Increasing" value="No"> No</label>
+<label class="option"><input type="radio" name="Increasing" value="Not sure"> Not sure</label>
+<button type="button" class="back-btn">Back</button><button type="button" class="next-btn">Next</button></div>
+
+<!-- C: CAUSES -->
+<div class="page hidden"><p class="warning hidden">Select at least one.</p><div class="section">Section C: Causes</div><h2>6. Major causes of air pollution:</h2>
+<label class="option"><input type="checkbox" name="Causes[]" value="Vehicles"> Vehicle smoke</label>
+<label class="option"><input type="checkbox" name="Causes[]" value="Factories"> Factory smoke</label>
+<label class="option"><input type="checkbox" name="Causes[]" value="Garbage"> Burning waste</label>
+<label class="option"><input type="checkbox" name="Causes[]" value="Construction"> Construction dust</label>
+<label class="option"><input type="checkbox" name="Causes[]" value="Firecrackers"> Firecrackers</label>
+<label class="option"><input type="checkbox" name="Causes[]" value="Don't know"> Don’t know</label>
+<button type="button" class="back-btn">Back</button><button type="button" class="next-btn">Next</button></div>
+
+<!-- FINAL -->
+<div class="page hidden"><p class="warning hidden">Select one option.</p><div class="section">Section H: Attitude</div><h2>7. Do small actions help reduce air pollution:</h2>
+<label class="option"><input type="radio" name="SmallActions" value="Yes"> Yes</label>
+<label class="option"><input type="radio" name="SmallActions" value="No"> No</label>
+<label class="option"><input type="radio" name="SmallActions" value="Not sure"> Not sure</label>
+<button type="button" class="back-btn">Back</button><button type="submit">Submit</button></div>
+</form>
+<iframe name="hidden_iframe" style="display:none" onload="showThankYou()"></iframe>
+<div class="thank-you hidden" id="thankYou"><h2>Thank You! 🙏</h2><p>Your response has been submitted successfully.</p></div>
+</div>
+<script>
+const pages=document.querySelectorAll('.page');const progressBar=document.getElementById('progressBar');let currentPage=0;
+function updateProgress(){progressBar.style.width=((currentPage)/(pages.length-1))*100+'%';}
+function showPage(i){pages.forEach(p=>p.classList.add('hidden'));pages[i].classList.remove('hidden');updateProgress();}
+function isValid(page){if(currentPage===0)return true;let valid=false;page.querySelectorAll('input').forEach(i=>{if((i.type==='radio'||i.type==='checkbox')&&i.checked)valid=true;if((i.type==='text'||i.type==='number')&&i.value.trim()!=='')valid=true;});return valid;}
+document.addEventListener('click',e=>{if(e.target.classList.contains('next-btn')){const page=pages[currentPage];if(!isValid(page)){page.classList.add('shake');setTimeout(()=>page.classList.remove('shake'),400);const w=page.querySelector('.warning');if(w)w.classList.remove('hidden');return;}currentPage++;showPage(currentPage);}if(e.target.classList.contains('back-btn')){currentPage--;showPage(currentPage);}});
+function showThankYou(){document.getElementById('surveyForm').classList.add('hidden');document.querySelector('.progress').classList.add('hidden');document.getElementById('thankYou').classList.remove('hidden');}
+showPage(0);
+</script>
+</body>
+</html>
